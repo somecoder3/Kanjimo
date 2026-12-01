@@ -6,6 +6,10 @@ import { buzz, sfx } from '../lib/feedback'
 export interface WriteResult {
   mistakes: number
   hints: number
+  /** Selbst angeforderte Tipps, ohne automatisch eingeblendete Hinweise */
+  tips: number
+  /** Meiste Fehlversuche bei einem einzelnen Strich */
+  worstStroke: number
   ms: number
 }
 
@@ -34,7 +38,7 @@ export function WritingPad({ char, mode, onComplete, onFeedback, hintKey = 0, sh
   const [hintShown, setHintShown] = useState(false)
   const [wrongFlash, setWrongFlash] = useState(0)
   const [done, setDone] = useState(false)
-  const stats = useRef({ mistakes: 0, hints: 0, start: performance.now() })
+  const stats = useRef({ mistakes: 0, hints: 0, tips: 0, worstStroke: 0, start: performance.now() })
   const pointer = useRef<{ id: number; pts: Pt[]; rect: DOMRect; last: { x: number; y: number; t: number; w: number } } | null>(null)
 
   // Zurücksetzen bei neuem Zeichen oder Modus
@@ -43,7 +47,7 @@ export function WritingPad({ char, mode, onComplete, onFeedback, hintKey = 0, sh
     setMisses(0)
     setHintShown(false)
     setDone(false)
-    stats.current = { mistakes: 0, hints: 0, start: performance.now() }
+    stats.current = { mistakes: 0, hints: 0, tips: 0, worstStroke: 0, start: performance.now() }
     clearCanvas()
   }, [char, mode])
 
@@ -52,6 +56,7 @@ export function WritingPad({ char, mode, onComplete, onFeedback, hintKey = 0, sh
     if (hintKey > 0 && !done) {
       setHintShown(true)
       stats.current.hints++
+      stats.current.tips++
     }
   }, [hintKey, done])
 
@@ -192,6 +197,8 @@ export function WritingPad({ char, mode, onComplete, onFeedback, hintKey = 0, sh
             onComplete({
               mistakes: stats.current.mistakes,
               hints: stats.current.hints,
+              tips: stats.current.tips,
+              worstStroke: stats.current.worstStroke,
               ms: performance.now() - stats.current.start,
             }),
           650,
@@ -205,6 +212,7 @@ export function WritingPad({ char, mode, onComplete, onFeedback, hintKey = 0, sh
       setWrongFlash((n) => n + 1)
       const m = misses + 1
       setMisses(m)
+      stats.current.worstStroke = Math.max(stats.current.worstStroke, m)
       if (m >= 2 && !hintShown) {
         setHintShown(true)
         stats.current.hints++

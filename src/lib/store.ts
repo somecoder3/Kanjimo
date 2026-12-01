@@ -4,6 +4,7 @@ import { addDays, dayKey } from './date'
 import { emit } from './events'
 import { levelInfo, touchStreak, type StreakState } from './gamification'
 import { newCard, review, type Grade, type StoredCard } from './srs'
+import { nextTrouble } from './writeTrouble'
 import { ACHIEVEMENTS } from '../data/achievements'
 
 export interface KanjiProgress {
@@ -12,6 +13,8 @@ export interface KanjiProgress {
   correct: number
   wrong: number
   writes: number
+  /** Schwierigkeitsstufe in der Schreibübung (fehlt/0 = neutral) */
+  writeTrouble?: number
 }
 
 export type Theme = 'auto' | 'light' | 'dark'
@@ -147,6 +150,7 @@ interface Actions {
   recordUnit: (unitId: number, stars: number) => void
   recordGame: (game: string, score: number) => boolean
   recordWrite: (char: string) => void
+  recordWriteTrouble: (char: string, trouble: boolean) => void
   resetAll: () => void
   importState: (raw: unknown) => void
   markBackup: () => void
@@ -218,6 +222,7 @@ export const useStore = create<Store>()((set, get) => ({
         const existing = progress[char]
         const base = existing?.card ?? newCard(now)
         progress[char] = {
+          ...existing,
           card: review(base, grade, now),
           learnedAt: existing?.learnedAt ?? now.toISOString(),
           correct: (existing?.correct ?? 0) + (grade > 1 ? 1 : 0),
@@ -305,6 +310,13 @@ export const useStore = create<Store>()((set, get) => ({
     })
     checkAchievements()
   },
+
+  recordWriteTrouble: (char, trouble) =>
+    set((s) => {
+      const p = s.progress[char]
+      if (!p) return {}
+      return { progress: { ...s.progress, [char]: { ...p, writeTrouble: nextTrouble(p.writeTrouble, trouble) } } }
+    }),
 
   resetAll: () => set({ ...defaultState() }),
 

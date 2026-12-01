@@ -10,6 +10,7 @@ import { SessionHeader, WriteView } from '../components/Session'
 import { Mo } from '../components/Mo'
 import { Confetti } from '../components/ui'
 import { weightedSample } from '../lib/random'
+import { hadTrouble, troubleFactor } from '../lib/writeTrouble'
 
 const ROUND_SIZE = 8
 /** Grundgewicht, damit auch gut sitzende Kanji ab und zu drankommen. */
@@ -19,6 +20,7 @@ const WEIGHT_FLOOR = 0.15
 export function WritePractice({ char }: { char?: string }) {
   const progress = useStore((s) => s.progress)
   const recordWrite = useStore((s) => s.recordWrite)
+  const recordWriteTrouble = useStore((s) => s.recordWriteTrouble)
   const addXp = useStore((s) => s.addXp)
 
   const [round, setRound] = useState(0)
@@ -29,7 +31,8 @@ export function WritePractice({ char }: { char?: string }) {
     const learned = Object.keys(progress)
     if (!learned.length) return KANJI_ORDER.slice(0, 5).map((c) => ({ c, mode: 'trace' as const }))
     // Gewichtet würfeln: schwache Kanji kommen öfter dran, aber gleich bewertete werden fair gemischt.
-    const weight = (c: string) => WEIGHT_FLOOR + (1 - retrievability(progress[c].card))
+    // Was beim Schreiben zuletzt schwerfiel, wiegt zusätzlich mehr.
+    const weight = (c: string) => (WEIGHT_FLOOR + (1 - retrievability(progress[c].card))) * troubleFactor(progress[c].writeTrouble)
     const fresh = learned.filter((c) => !prev.includes(c))
     const picked = weightedSample(fresh, ROUND_SIZE, weight)
     if (picked.length < ROUND_SIZE) picked.push(...weightedSample(learned.filter((c) => prev.includes(c)), ROUND_SIZE - picked.length, weight))
@@ -96,6 +99,11 @@ export function WritePractice({ char }: { char?: string }) {
           </>
         }
         onDone={(r) => {
+          if (step.mode === 'free') {
+            const trouble = hadTrouble(r)
+            // Direkt nach dem Nachspuren (Einzelübung) beweist ein sauberer Durchgang noch nichts.
+            if (trouble || !char) recordWriteTrouble(step.c, trouble)
+          }
           let gained = 0
           if (!r.gaveUp) {
             recordWrite(step.c)

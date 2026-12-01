@@ -254,7 +254,7 @@ export function WriteView({
             <div className="spacer" />
             <button className="btn small-btn red" onClick={() => {
                 setFinished(true)
-                onDone({ mistakes: 99, hints: 1, ms: 0, gaveUp: true })
+                onDone({ mistakes: 99, hints: 1, tips: 0, worstStroke: 0, ms: 0, gaveUp: true })
               }}>
               Weiter
             </button>
