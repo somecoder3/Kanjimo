@@ -26,7 +26,7 @@ export function meaningLabel(c: string): string {
   return KANJI_MAP[c].meanings.slice(0, 2).join(', ')
 }
 
-function sharesMeaning(a: string, b: string): boolean {
+export function sharesMeaning(a: string, b: string): boolean {
   const ma = KANJI_MAP[a].meanings.map((m) => m.toLowerCase())
   return KANJI_MAP[b].meanings.some((m) => ma.includes(m.toLowerCase()))
 }

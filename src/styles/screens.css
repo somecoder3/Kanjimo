@@ -1664,3 +1664,22 @@
 .kcell.m0 .kcell-char {
   opacity: 0.4;
 }
+
+/* ───────── Übungen: Zwillinge und Wortbau ───────── */
+.practice-task { display: flex; flex-direction: column; flex: 1; }
+.twin-compare { margin: 10px 0 14px; }
+.twin-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+.twin-cell { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.twin-cell .fb-kanji { width: 84px; height: 84px; }
+.q-meaning.wb-meaning { font-size: 1.6rem; margin: 12px 0 0; }
+.wb-reading { font-size: 1.25rem; font-weight: 700; color: var(--ink-soft); }
+.wb-word { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 10px 0 18px; font-size: 2.3rem; }
+.wb-slot { width: 64px; height: 64px; border-radius: 14px; border: 2px dashed var(--line-strong); font: inherit; line-height: 1; color: var(--ink); }
+.wb-slot.filled { border-style: solid; background: var(--card); }
+.wb-slot.correct { border-color: var(--matcha); background: var(--matcha-soft); }
+.wb-slot.wrong { border-color: var(--hanko); background: var(--hanko-soft); }
+.wb-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.wb-tile { font-size: 2rem; min-height: 68px; padding: 6px; }
+.wb-tile:disabled { opacity: 0.3; }
+.wb-solution { margin: 8px 0 14px; }
+.wb-solution-word { font-size: 1.9rem; }

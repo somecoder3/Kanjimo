@@ -14,6 +14,25 @@ export function gamePool(progress: Record<string, KanjiProgress>): { pool: strin
   return { pool: [...new Set([...learned, ...KANJI_ORDER.slice(0, 12)])], beginner: true }
 }
 
+const EXERCISES = [
+  {
+    id: 'zwillinge',
+    title: 'Zwillinge',
+    desc: '待, 持 oder 特? Unterscheide Kanji, die sich zum Verwechseln ähnlich sehen.',
+    emoji: '👯',
+    color: 'var(--sakura-soft)',
+    skill: 'Genau hinsehen',
+  },
+  {
+    id: 'wortbau',
+    title: 'Wortbau',
+    desc: 'Setze Wörter aus Kanji-Kacheln zusammen: がっこう wird 学 + 校.',
+    emoji: '🧱',
+    color: 'var(--gold-soft)',
+    skill: 'Kanji im Wort',
+  },
+]
+
 const GAMES = [
   {
     id: 'blitz',
@@ -89,7 +108,7 @@ export function GamesHub() {
       <header className="row" style={{ marginBottom: 14 }}>
         <div style={{ flex: 1 }}>
           <div className="title">Spiele</div>
-          <div className="small muted">Spielend wiederholen – ganz ohne Druck.</div>
+          <div className="small muted">Üben und spielend wiederholen – ganz ohne Druck.</div>
         </div>
         <Mo mood="wink" size={58} />
       </header>
@@ -98,7 +117,35 @@ export function GamesHub() {
           🌱 Du spielst mit Anfänger-Kanji. Sobald du {MIN_POOL} Kanji gelernt hast, nutzen die Spiele deine eigenen.
         </div>
       )}
+      <h2 className="section-title">Üben</h2>
       <QuizCard learned={Object.keys(progress).length} />
+      <div className="stack">
+        {EXERCISES.map((g, i) => (
+          <button
+            key={g.id}
+            className="card tap game-card fade-up"
+            style={{ animationDelay: `${i * 0.06}s` }}
+            onClick={() => {
+              sfx.tap()
+              navigate(`/spiel/${g.id}`)
+            }}
+          >
+            <span className="game-emoji" style={{ background: g.color }}>
+              {g.emoji}
+            </span>
+            <span style={{ flex: 1 }}>
+              <span className="row" style={{ gap: 8 }}>
+                <b>{g.title}</b>
+                <span className="pill tiny">{g.skill}</span>
+              </span>
+              <span className="small muted" style={{ display: 'block', marginTop: 2 }}>
+                {g.desc}
+              </span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <h2 className="section-title">Spielen</h2>
       <div className="stack">
         {GAMES.map((g, i) => (
           <button

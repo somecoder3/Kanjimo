@@ -69,7 +69,7 @@ export function SessionHeader({ progress, combo = 0, guard, exitTo = '/', right 
 /* ───────── Feedback-Leiste ───────── */
 const PRAISE = ['Super!', 'Richtig!', 'Klasse!', 'Genau!', 'Toll gemacht!', 'Perfekt!', 'Sehr gut!']
 
-export function FeedbackBar({ ok, char, onNext, title, auto = false, extra }: { ok: boolean; char: string; onNext: () => void; title?: string; auto?: boolean; extra?: ReactNode }) {
+export function FeedbackBar({ ok, char, onNext, title, auto = false, extra, body }: { ok: boolean; char: string; onNext: () => void; title?: string; auto?: boolean; extra?: ReactNode; body?: ReactNode }) {
   const k = KANJI_MAP[char]
   const [praise] = useState(() => pick(PRAISE))
   const btn = useRef<HTMLButtonElement>(null)
@@ -85,18 +85,20 @@ export function FeedbackBar({ ok, char, onNext, title, auto = false, extra }: { 
         {ok ? <IconCheck width={26} height={26} /> : <span aria-hidden="true">✗</span>}
         {title ?? (ok ? praise : 'Nicht ganz …')}
       </div>
-      <div className="fb-body">
-        <span className="fb-kanji">
-          <KanjiStrokes char={char} strokeWidth={6} />
-        </span>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="bold">{meaningLabel(char)}</div>
-          <div className="small">
-            {[...k.kun.slice(0, 1), ...k.on.slice(0, 1)].map((r) => r.replace('.', '')).join(' · ')}
+      {body ?? (
+        <div className="fb-body">
+          <span className="fb-kanji">
+            <KanjiStrokes char={char} strokeWidth={6} />
+          </span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="bold">{meaningLabel(char)}</div>
+            <div className="small">
+              {[...k.kun.slice(0, 1), ...k.on.slice(0, 1)].map((r) => r.replace('.', '')).join(' · ')}
+            </div>
+            {extra}
           </div>
-          {extra}
         </div>
-      </div>
+      )}
       <button ref={btn} className={`btn block ${ok ? 'green' : 'red'}`} onClick={onNext}>
         Weiter
       </button>

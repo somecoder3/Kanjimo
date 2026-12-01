@@ -21,6 +21,8 @@ import { GamesHub } from './screens/GamesHub'
 import { Blitz } from './screens/games/Blitz'
 import { Pairs } from './screens/games/Pairs'
 import { InkRain } from './screens/games/InkRain'
+import { Twins } from './screens/games/Twins'
+import { WordBuild } from './screens/games/WordBuild'
 import { WritePractice } from './screens/WritePractice'
 
 interface Toast {
@@ -157,6 +159,10 @@ export function App() {
         screen = <WritePractice key={route} char={b} />
         break
       case 'spiel':
+        if (b === 'zwillinge' || b === 'wortbau') {
+          screen = b === 'zwillinge' ? <Twins key={route} /> : <WordBuild key={route} />
+          break
+        }
         screen = b === 'blitz' ? <Blitz key={route} /> : b === 'paare' ? <Pairs key={route} /> : b === 'regen' ? <InkRain key={route} /> : <GamesHub />
         tabs = !['blitz', 'paare', 'regen'].includes(b ?? '')
         break

@@ -14,6 +14,8 @@ interface Props {
   showNumbers?: boolean
   /** Bausteine farbig hervorheben */
   colorParts?: boolean
+  /** Einzelne Striche rot hervorheben */
+  highlight?: number[]
   /** Kleiner Tintentropfen (Mo) als Pinselspitze */
   withDrop?: boolean
   /** Blasser Umriss des ganzen Zeichens unter der Animation */
@@ -33,6 +35,7 @@ export function KanjiStrokes({
   speed = 1,
   showNumbers = false,
   colorParts = false,
+  highlight,
   withDrop = false,
   ghost = false,
   strokeWidth = 4.2,
@@ -142,7 +145,7 @@ export function KanjiStrokes({
             refs.current[i] = el
           }}
           d={d}
-          stroke={colorOf[i] ?? 'var(--stroke-ink)'}
+          stroke={highlight?.includes(i) ? 'var(--hanko)' : colorOf[i] ?? 'var(--stroke-ink)'}
           strokeWidth={strokeWidth}
         />
       ))}
