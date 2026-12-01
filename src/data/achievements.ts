@@ -50,6 +50,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'blitz', icon: '🌩️', title: 'Blitzschnell', desc: 'Erreiche 300 Punkte in der Blitzrunde.', check: (s) => (s.stats.highscores.blitz ?? 0) >= 300 },
   { id: 'pairs', icon: '🃏', title: 'Gutes Gedächtnis', desc: 'Erreiche 850 Punkte bei „Paare finden“.', check: (s) => (s.stats.highscores.pairs ?? 0) >= 850 },
   { id: 'rain', icon: '☔', title: 'Regenmacher', desc: 'Erreiche 400 Punkte im Tintenregen.', check: (s) => (s.stats.highscores.rain ?? 0) >= 400 },
+  { id: 'riddle', icon: '🖌️', title: 'Rätselmeister', desc: 'Erreiche 600 Punkte im Tintenrätsel.', check: (s) => (s.stats.highscores.riddle ?? 0) >= 600 },
   { id: 'owl', icon: '🦉', title: 'Nachteule', desc: 'Lerne nach 22 Uhr.', check: (s) => s.stats.lateSessions >= 1 },
   { id: 'bird', icon: '🐦', title: 'Frühaufsteher', desc: 'Lerne vor 7 Uhr morgens.', check: (s) => s.stats.earlySessions >= 1 },
 ]

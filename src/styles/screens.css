@@ -1683,3 +1683,7 @@
 .wb-tile:disabled { opacity: 0.3; }
 .wb-solution { margin: 8px 0 14px; }
 .wb-solution-word { font-size: 1.9rem; }
+
+/* ───────── Tintenrätsel ───────── */
+.riddle-points { font-variant-numeric: tabular-nums; min-width: 96px; text-align: center; }
+.kanji-svg .riddle-mo path { fill: var(--mo-mid); stroke: var(--card); stroke-width: 1.4; }

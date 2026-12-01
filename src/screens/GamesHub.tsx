@@ -36,6 +36,7 @@ const EXERCISES = [
 const GAMES = [
   {
     id: 'blitz',
+    score: 'blitz',
     title: 'Blitzrunde',
     desc: '60 Sekunden, so viele Kanji wie möglich. Combos geben Extrapunkte!',
     emoji: '⚡',
@@ -44,6 +45,7 @@ const GAMES = [
   },
   {
     id: 'paare',
+    score: 'pairs',
     title: 'Paare finden',
     desc: 'Finde Kanji und Bedeutung, die zusammengehören. Trainiert dein Gedächtnis.',
     emoji: '🃏',
@@ -52,11 +54,21 @@ const GAMES = [
   },
   {
     id: 'regen',
+    score: 'rain',
     title: 'Tintenregen',
     desc: 'Kanji-Tropfen fallen vom Himmel. Fang sie mit der richtigen Bedeutung, bevor sie landen!',
     emoji: '☔',
     color: 'var(--primary-soft)',
     skill: 'Reaktion',
+  },
+  {
+    id: 'raetsel',
+    score: 'riddle',
+    title: 'Tintenrätsel',
+    desc: 'Mo malt ein Kanji Strich für Strich. Je früher du es erkennst, desto mehr Punkte!',
+    emoji: '🖌️',
+    color: 'var(--matcha-soft)',
+    skill: 'Formgedächtnis',
   },
 ]
 
@@ -168,9 +180,9 @@ export function GamesHub() {
               <span className="small muted" style={{ display: 'block', marginTop: 2 }}>
                 {g.desc}
               </span>
-              {(highscores[g.id === 'paare' ? 'pairs' : g.id === 'regen' ? 'rain' : 'blitz'] ?? 0) > 0 && (
+              {(highscores[g.score] ?? 0) > 0 && (
                 <span className="small bold" style={{ color: 'var(--gold-press)', display: 'flex', alignItems: 'center', gap: 4, marginTop: 4 }}>
-                  <IconTrophy width={16} height={16} /> Rekord: {highscores[g.id === 'paare' ? 'pairs' : g.id === 'regen' ? 'rain' : 'blitz']}
+                  <IconTrophy width={16} height={16} /> Rekord: {highscores[g.score]}
                 </span>
               )}
             </span>

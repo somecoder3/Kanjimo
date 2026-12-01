@@ -6,6 +6,7 @@ Grundsätze: offline, nur mit vorhandenen Daten, ohne Einfluss auf die Wiederhol
 
 - [x] **Zwillinge** – Ähnliche Kanji wie 待/持/特 unterscheiden. Bei einem Fehler zeigt Mo, was anders ist. (Genaues Hinsehen)
 - [x] **Wortbau** – Aus Bedeutung und Lesung ein Wort mit Kanji-Kacheln zusammensetzen: „Schule, がっこう“ → 学 + 校. (Kanji im Wort)
+- [x] **Tintenrätsel** – Ein Kanji entsteht Strich für Strich; je früher erkannt, desto mehr Punkte. (Formgedächtnis)
 
 ## Offen: Übungen
 
@@ -16,9 +17,8 @@ Grundsätze: offline, nur mit vorhandenen Daten, ohne Einfluss auf die Wiederhol
 ## Offen: Spiele
 
 - [ ] **Baustein-Werkstatt** – Kanji aus Teilen zusammensetzen: 日 + 月 = 明. (Aufbau, Aufwand mittel)
-- [ ] **Tintenrätsel** – Ein Kanji entsteht Strich für Strich; je früher erkannt, desto mehr Punkte. (Formgedächtnis, Aufwand klein)
 - [ ] **Wortkette** – Das nächste Wort muss ein Kanji des vorigen enthalten: 学校 → 校長. (Wortschatz, Aufwand groß)
 - [ ] **Fehler-Boss** – Die schwierigsten Kanji als Gegner, jede richtige Antwort nimmt Lebenspunkte. Kann die
       Schwierigkeits-Merker der Schreibübung (`writeTrouble`) nutzen. (Schwächen, Aufwand mittel)
 
-Reihenfolge-Vorschlag: Tintenrätsel, dann Fehler-Boss.
+Als Nächstes vorgeschlagen: Fehler-Boss.

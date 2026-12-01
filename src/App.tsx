@@ -21,6 +21,7 @@ import { GamesHub } from './screens/GamesHub'
 import { Blitz } from './screens/games/Blitz'
 import { Pairs } from './screens/games/Pairs'
 import { InkRain } from './screens/games/InkRain'
+import { InkRiddle } from './screens/games/InkRiddle'
 import { Twins } from './screens/games/Twins'
 import { WordBuild } from './screens/games/WordBuild'
 import { WritePractice } from './screens/WritePractice'
@@ -159,6 +160,10 @@ export function App() {
         screen = <WritePractice key={route} char={b} />
         break
       case 'spiel':
+        if (b === 'raetsel') {
+          screen = <InkRiddle key={route} />
+          break
+        }
         if (b === 'zwillinge' || b === 'wortbau') {
           screen = b === 'zwillinge' ? <Twins key={route} /> : <WordBuild key={route} />
           break
